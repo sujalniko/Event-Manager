@@ -1,9 +1,11 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 import Header from "@/components/Header";
+import { ConvexClientProvider } from "./ConvexClientProvider";
+import { ClerkProvider } from "@clerk/nextjs";
 
 export const metadata = {
-  title: "Spott",
+  title: "Zodd",
   description: "Create and discover Events",
 };
 
@@ -20,6 +22,8 @@ export default function RootLayout({ children }) {
             enableSystem
             disableTransitionOnChange
           >
+            <ClerkProvider>
+            <ConvexClientProvider>
             <Header />
 
       <main className={`relative min-h-screen container mx-auto pt-40 md-pt-32`}>
@@ -37,6 +41,8 @@ export default function RootLayout({ children }) {
           <div className="text-sm text-gray-400">Made With ❤️ By Sujal</div>
         </footer>
       </main>
+      </ConvexClientProvider>
+      </ClerkProvider>
           </ThemeProvider>
         
       </body>
